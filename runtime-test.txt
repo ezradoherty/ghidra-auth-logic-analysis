@@ -1,0 +1,34 @@
+Runtime verification of lab2_login.exe
+Run by Claude on my behalf, under Wine in an isolated Linux x86-64 environment.
+Patched binary built by applying the documented patch (file offset 0xADC: 74 11 -> 66 90).
+
+================================================================
+1) ORIGINAL binary  -  wrong credentials  (admin / hunter2)
+----------------------------------------------------------------
+$ printf 'admin\nhunter2\n' | wine lab2_login.exe
+=== Vault Login v1.2 ===
+Username: Password: ACCESS DENIED
+
+================================================================
+2) ORIGINAL binary  -  recovered credentials  (analyst / Tucs0n!Sec)
+----------------------------------------------------------------
+$ printf 'analyst\nTucs0n!Sec\n' | wine lab2_login.exe
+=== Vault Login v1.2 ===
+Username: Password: ACCESS GRANTED - welcome to the vault.
+
+================================================================
+3) PATCHED binary  -  junk input  (foo / bar)
+----------------------------------------------------------------
+$ printf 'foo\nbar\n' | wine lab2_login_patched.exe
+=== Vault Login v1.2 ===
+Username: Password: ACCESS GRANTED - welcome to the vault.
+
+================================================================
+4) PATCHED binary  -  empty password  (x / <blank>)
+----------------------------------------------------------------
+$ printf 'x\n\n' | wine lab2_login_patched.exe
+=== Vault Login v1.2 ===
+Username: Password: ACCESS GRANTED - welcome to the vault.
+
+Result: the recovered credentials are confirmed, and the one-instruction
+patch makes authentication succeed on any input.
