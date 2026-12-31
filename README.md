@@ -1,5 +1,7 @@
 # Part 2: Authentication Logic Analysis and Patch (Ghidra)
 
+Previous: [Part 1: UDP Exfiltration Malware Lab](https://github.com/ezradoherty/ghidra-udp-exfil-analysis)
+
 Static reverse engineering of a small x64 "vault login" program: locating the
 credential check, recovering the valid username and password from the
 decompiled logic, and demonstrating that a client-side authentication check can
